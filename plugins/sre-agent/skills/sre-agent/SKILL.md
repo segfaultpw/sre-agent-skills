@@ -1,6 +1,6 @@
 ---
 name: sre-agent
-description: Connect to and operate SRE Agent (sreagent.app) from an AI coding agent. Covers connecting the MCP server (https://sreagent.app/api/mcp) with an API key or personal token, which of its 469 tools to call and in what order, destructive-call rules (confirm), the fix handoff loop (get_fix_brief, report_fix_result), plan gates and rate limits, and the REST configuration API, inbound webhooks and Terraform export. Use when the task mentions SRE Agent, alerts, investigations, runbooks, SLOs, on-call, self-healing or a fix handoff on that platform.
+description: Connect to and operate SRE Agent (sreagent.app) from an AI coding agent. Covers connecting the MCP server (https://sreagent.app/api/mcp) with an API key or personal token, which of its 472 tools to call and in what order, destructive-call rules (confirm), the fix handoff loop (get_fix_brief, report_fix_result), plan gates and rate limits, and the REST configuration API, inbound webhooks and Terraform export. Use when the task mentions SRE Agent, alerts, investigations, runbooks, SLOs, on-call, self-healing or a fix handoff on that platform.
 ---
 
 # SRE Agent
@@ -54,9 +54,9 @@ Any other MCP client: point its HTTP transport at the endpoint and send the `Aut
 10. **Writes are audited.** Every write tool except `react_to_ticket` and `rate_investigation` (a reaction and a rating, which no door audits) leaves an audit row naming the credential, so act as you would in front of the user.
 11. **Ask before consequential actions.** Approving a healing action, running a runbook, resolving or acknowledging alerts, changing routing or on-call, and anything that notifies people or changes production should be proposed to the user first unless they asked for exactly that.
 
-## The tool surface (469 tools)
+## The tool surface (472 tools)
 
-108 read tools, 114 write tools and 247 admin tools, in these groups. Names follow `list_x`, `get_x`, `create_x`, `update_x`, `delete_x`, plus verbs such as `run_`, `approve_`, `acknowledge_`, `resolve_`. The examples are real tool names, not the whole group.
+108 read tools, 114 write tools and 250 admin tools, in these groups. Names follow `list_x`, `get_x`, `create_x`, `update_x`, `delete_x`, plus verbs such as `run_`, `approve_`, `acknowledge_`, `resolve_`. The examples are real tool names, not the whole group.
 
 - **Account and discovery**: Which organizations the credential reaches, who is in them, the audit trail, release notes, your own queue, and telling the builders what is broken and reading their replies. Examples: `list_organizations`, `list_whats_new`, `my_attention`, `list_members`, `submit_feedback`, `get_my_feedback`.
 - **Fix handoff and fix requests**: Hand a problem to a local agent session, fetch its frozen brief, report the outcome, ask for a pull request, or register a local fix runner, read how it is doing and resume it or discard what waits for it. Examples: `get_fix_brief`, `report_fix_result`, `mint_fix_handoff`, `list_pending_handoffs`, `request_fix`, `get_fix_runner_health`, `resume_fix_runner`.
@@ -68,6 +68,7 @@ Any other MCP client: point its HTTP transport at the endpoint and send the `Aut
 - **SLOs and SLIs**: Service level objectives, the indicators behind them, error budget status and previewing a query. Examples: `list_slos`, `get_slo_status`, `create_slo`, `create_sli`, `preview_sli_query`.
 - **Runbooks and recipes**: Write, validate, approve, pause and run runbooks, and install recipes from the library. Examples: `list_runbooks`, `validate_runbook`, `run_runbook`, `approve_runbook`, `install_recipe`.
 - **Self-healing and autonomy**: Settings, proposals and pause switches for automatic remediation, per service and per autonomy area. Examples: `get_self_healing_settings`, `list_healing_actions`, `approve_healing_action`, `pause_self_healing`, `get_autonomy_areas`.
+- **Recommended setup**: What SRE Agent recommends switching on for this organization and why, previewed, accepted, set aside or switched off again. Examples: `list_recommended_setup`, `preview_recommended_setup`, `decide_recommended_setup`.
 - **Services**: The service catalogue: confirm, ignore, merge, link to a repository, and attach signals. Examples: `list_services`, `get_service`, `update_service`, `merge_services`, `link_service_repo`.
 - **Synthetic checks, certificates and images**: Probes against endpoints, certificate expiry monitors and container image scans. Examples: `list_synthetic_checks`, `run_synthetic_check`, `create_certificate_monitor`, `scan_image_now`.
 - **Security, drift and compliance**: What changed in security since you last looked, what needs you and what was fixed, IAM, Kubernetes, secret and API anomaly findings, the security queue that triages every finding (assign, acknowledge, accept a risk, comment, bulk) with its SLA policy, notification rules and digest, image CVEs, whether a given CVE affects the organization and what is not covered, configuration drift, posture scans and compliance evidence. Examples: `get_security_overview`, `check_cve`, `list_security_coverage`, `list_iam_findings`, `run_kubernetes_scan`, `list_secret_findings`, `list_security_findings`, `accept_security_risk`, `check_drift_now`, `list_compliance_controls`, `create_compliance_export`.

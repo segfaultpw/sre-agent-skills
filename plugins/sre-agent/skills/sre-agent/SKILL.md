@@ -76,7 +76,7 @@ Any other MCP client: point its HTTP transport at the endpoint and send the `Aut
 - **Cost**: Cloud cost waste still to act on, the monthly cloud budget and the AWS spend behind it. Examples: `finops_waste`, `get_cloud_budget`, `list_cloud_spend`.
 - **Ops board**: Cards, comments, approvals, reminders and labels on the organization's board, changing many cards at once, its reports, weekly summary and calendar, the rules that act on cards, and giving a card to SRE Agent, following its run and setting how it works. Examples: `create_ticket`, `list_tickets`, `update_ticket`, `bulk_update_tickets`, `request_ticket_approval`, `list_labels`, `assign_card_to_sre_agent`, `get_lead_run`, `list_board_rules`.
 - **Knowledge**: What the organization has told the product about how it works, with a review step for proposals. Examples: `list_knowledge`, `get_knowledge_item`, `add_knowledge`, `approve_knowledge_item`.
-- **Control Tower**: The overseer that audits the organization and its findings, runs and settings. Examples: `list_overseer_findings`, `run_overseer_now`, `get_overseer_settings`.
+- **Control Tower**: The Control Tower, which audits the organization and its findings, runs and settings. Examples: `list_overseer_findings`, `run_overseer_now`, `get_overseer_settings`.
 - **Status page**: Components, incidents and settings of the public status page. Examples: `get_status_page`, `create_status_page_incident`, `list_status_page_components`.
 - **Deploy gate**: Policies and freezes that decide whether a deploy may proceed. Examples: `list_deploy_policies`, `create_deploy_policy`, `set_deploy_freeze`, `clear_deploy_freeze`.
 - **Teams**: Teams and their members. Examples: `list_teams`, `create_team`, `add_team_member`, `list_team_members`.
